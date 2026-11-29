@@ -21,9 +21,10 @@ type WeatherResponse = {
   async function getCoordinates(city: string) : Promise<GeoResult | null>{
     let details = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`);
     let response = await details.json()
-   // console.log(response.results[0])
-    if(!response)return null
-    return response.results[0];
+   console.log(response)
+    if(!response) return null
+    if(!response.results) return null
+    return response.results[0]
 
   }
 
@@ -32,6 +33,7 @@ type WeatherResponse = {
     let response = await weather.json()
    
     if(!response)return null
+    
     return response.current;
   }
 
@@ -46,7 +48,7 @@ type WeatherResponse = {
         return
     }
     let weather = await getWeather(coordinates.longitude, coordinates.latitude);
-    console.log(weather)
+    
     if(!weather){
         console.log(" Weather not found")
         return
@@ -55,4 +57,13 @@ type WeatherResponse = {
 
   }
 
-  showWeather("Dubai")
+
+  try{
+    showWeather("cairo")
+    showWeather("casffdsfsfiro")
+    
+  }
+  catch(error){
+    console.log(error)
+  }
+  
