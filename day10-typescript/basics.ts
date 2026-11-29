@@ -12,7 +12,7 @@ type Job = {
     title: string,
     company: string,
     salary: number,
-    remote: Boolean,
+    remote: boolean,
     location?: string 
 
 }
@@ -52,7 +52,7 @@ let applications: Application[] = [
 
 
 function company(apps: Application[]): Application[]{
-     return apps.filter((app)=> app.status == "interview");
+     return apps.filter((app)=> app.status === "interview");
 }
 
 console.log(company(applications))

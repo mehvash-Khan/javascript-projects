@@ -26,6 +26,6 @@ var applications = [
     }
 ];
 function company(apps) {
-    return apps.filter(function (app) { return app.status == "interview"; });
+    return apps.filter(function (app) { return app.status === "interview"; });
 }
 console.log(company(applications));
