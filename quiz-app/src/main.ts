@@ -77,11 +77,16 @@ function showAnswers(i: number){
   option.append(answerList)
 
   next.addEventListener("click",()=>{
+
     let selectedValue: any = document.querySelector('input[type="radio"]:checked');
-  console.log(selectedValue.value,questions[i].options[questions[i].correctIndex])
+
+    if(!selectedValue){
+      return;
+    }
+    let answerindex = questions[i].options.indexOf(selectedValue.value)
 
   let correctAnswer = questions[i].options[questions[i].correctIndex]
-    if (correctAnswer.includes(selectedValue.value)){
+    if (questions[i].correctIndex === answerindex ){
         score = score +1 ;
     }
     
@@ -105,6 +110,7 @@ function startQuiz(){
 }
 
 function endQuiz(){
+  clearInterval(timerID)
     questionElement.textContent = "END OF QUIZ"
     if(score>Number(bScore)){
       localStorage.setItem("score",JSON.stringify(score))
