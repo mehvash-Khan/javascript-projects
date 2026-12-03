@@ -38,7 +38,7 @@ const jobs: Job[] = [
   },
 ];
 
-export function JobCard({ title, company, salary, remote }: Job) {
+export function JobCard({ title, company, salary=0, remote=false }: Job) {
   return (
     <div className="job">
       <h3>{title}</h3>
@@ -60,8 +60,8 @@ export default function App() {
     <>
       <ul>
         {jobList.map((job: Job) => (
-          <li>
-            <JobCard key={job.id} {...job} />
+          <li  key={job.id}>
+            <JobCard {...job} />
             <button
               onClick={() => {
                 setJobsList(jobList.filter((l) => l.id !== job.id));
