@@ -1,11 +1,11 @@
 import {  questions } from './types'
 
 let bestScore= document.getElementById('best-score')
-let quiz: any = document.getElementById('quiz-screen')
+let quiz: HTMLElement = document.getElementById('quiz-screen')
 let option: Element = document.getElementById('options')
 let timer: Element = document.getElementById('timer')
 let start: Element = document.querySelector('#start')
-let  resultScreen: any = document.getElementById('result-screen')
+let  resultScreen: HTMLElement = document.getElementById('result-screen')
 let questionElement :Element = document.querySelector('#question-text')
 let restartButton: Element = document.querySelector('#restart-btn')
 let index = 0;
@@ -61,13 +61,13 @@ function showAnswers(i: number){
   questionElement.textContent = questions[i].text;
   let label = document.createElement('label')
   
-  let option = document.createElement('input')
+  let radio = document.createElement('input')
   label.textContent = o
-  option.type = "radio"
-  option.name = "choice"
-  option.textContent = o
-  option.value = o
-  label.prepend(option)
+  radio.type = "radio"
+  radio.name = "choice"
+  radio.textContent = o
+  radio.value = o
+  label.prepend(radio)
   answerList.append(label)
   answerList.append(br)
   answerList.append(br)
@@ -78,7 +78,7 @@ function showAnswers(i: number){
 
   next.addEventListener("click",()=>{
 
-    let selectedValue: any = document.querySelector('input[type="radio"]:checked');
+    let selectedValue: HTMLInputElement = document.querySelector('input[type="radio"]:checked');
 
     if(!selectedValue){
       return;
