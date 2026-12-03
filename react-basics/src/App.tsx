@@ -1,5 +1,5 @@
 type Job = {
-  id?: number;
+  id: number;
   title: string;
   company: string;
   salary: number;
@@ -37,13 +37,14 @@ const jobs: Job[] = [
   },
 ];
 
-export function JobCard({title, company, salary}: Job) {
+export function JobCard({title, company, salary, remote }: Job) {
   return (
     <div className="job">
       <h3>{title}</h3>
       <p>
         {company} - {salary}
       </p>
+        {remote && <span>Remote</span>}
     </div>
   );
 }
@@ -52,16 +53,14 @@ export default function App() {
   return (
     <>
       {jobs.map((job: Job) => (
-        <>
+        
           <JobCard
             key={job.id}
-            title={job.title}
-            company={job.company}
-            salary={job.salary}
-            remote={job.remote}
-          />
-          {job.remote && <span>Remote</span>}
-        </>
+            {...job}
+          >
+        
+          </JobCard>
+        
       ))}
     </>
   );
