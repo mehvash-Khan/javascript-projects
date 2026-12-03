@@ -1,18 +1,18 @@
 import {  questions } from './types'
 
 let bestScore= document.getElementById('best-score')
-let quiz: HTMLElement = document.getElementById('quiz-screen')
-let option: Element = document.getElementById('options')
-let timer: Element = document.getElementById('timer')
-let start: Element = document.querySelector('#start')
-let  resultScreen: HTMLElement = document.getElementById('result-screen')
-let questionElement :Element = document.querySelector('#question-text')
-let restartButton: Element = document.querySelector('#restart-btn')
+let quiz: HTMLElement |  null = document.getElementById('quiz-screen')
+let option: HTMLElement |  null = document.getElementById('options')
+let timer: HTMLElement |  null = document.getElementById('timer')
+
+let  resultScreen: HTMLElement |  null = document.getElementById('result-screen')
+let questionElement :HTMLElement |  null = document.querySelector('#question-text')
+let restartButton: HTMLElement |  null = document.querySelector('#restart-btn')
 let index = 0;
-let bScore: string = JSON.parse(localStorage.getItem("score")) || 0
+let bScore: string = JSON.parse(localStorage.getItem("score")) ?? "0"
 
 
-let scoreElement: Element = document.querySelector('#score-text')
+let scoreElement: HTMLElement |  null = document.querySelector('#score-text')
 let score = 0;
 
 
@@ -98,7 +98,10 @@ function showAnswers(i: number){
 }
 
 function startQuiz(){
+  try{
+  if (!quiz) throw new Error("Missing #quiz-screen");
   quiz.hidden = false;
+  
   resultScreen.hidden = true;
   score = 0;
   timer.textContent = "15"
@@ -106,13 +109,17 @@ function startQuiz(){
   clearInterval(timerID)
   startTimer();
   showAnswers(index);
+  }
+  catch(e){
+    console.log(e)
+  }
  
 }
 
 function endQuiz(){
   clearInterval(timerID)
     questionElement.textContent = "END OF QUIZ"
-    if(score>Number(bScore)){
+    if(score>Number(bScore)){ 
       localStorage.setItem("score",JSON.stringify(score))
       bScore = JSON.parse(localStorage.getItem("score"))
     }
