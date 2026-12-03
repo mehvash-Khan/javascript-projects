@@ -1,3 +1,4 @@
+import { useState } from "react";
 type Job = {
   id: number;
   title: string;
@@ -37,31 +38,60 @@ const jobs: Job[] = [
   },
 ];
 
-export function JobCard({title, company, salary, remote }: Job) {
+export function JobCard({ title, company, salary, remote }: Job) {
   return (
     <div className="job">
       <h3>{title}</h3>
       <p>
         {company} - {salary}
       </p>
-        {remote && <span>Remote</span>}
+
+      {remote && <span>Remote</span>}
     </div>
   );
 }
 
 export default function App() {
+  const [jobList, setJobsList] = useState<Job[]>(jobs);
+  const [title, setTitle] = useState("");
+  const [company, setCompany] = useState("");
+  let remoteJobCount: number = jobList.filter((job)=> job.remote).reduce((sum, job)=> sum+1,0 );
   return (
     <>
-      {jobs.map((job: Job) => (
-        
-          <JobCard
-            key={job.id}
-            {...job}
-          >
-        
-          </JobCard>
-        
-      ))}
+      <ul>
+        {jobList.map((job: Job) => (
+          <li>
+            <JobCard key={job.id} {...job} />
+            <button
+              onClick={() => {
+                setJobsList(jobList.filter((l) => l.id !== job.id));
+              }}
+            >
+              X
+            </button>
+          </li>
+        ))}
+      </ul>
+       <h4>Total remote Jobs {remoteJobCount}</h4>       
+       <h4>Total  Jobs {jobList.length}</h4>   
+
+      Add new Title:{" "}
+      <input value={title} onChange={(e) => setTitle(e.target.value)} />
+      Add new company :{" "}
+      <input value={company} onChange={(e) => setCompany(e.target.value)} />
+      <button
+        onClick={() => {
+          setJobsList([
+            ...jobList,
+            { title: title, company: company, id: Date.now() },
+          ]);
+          console.log(jobList);
+        }}
+      >
+        Add
+      </button>
+
+
     </>
   );
 }
