@@ -81,10 +81,13 @@ export default function App() {
       <input value={company} onChange={(e) => setCompany(e.target.value)} />
       <button
         onClick={() => {
+
           setJobsList([
             ...jobList,
             { title: title, company: company, id: Date.now() },
           ]);
+          setTitle("")
+          setCompany("")
           console.log(jobList);
         }}
       >
