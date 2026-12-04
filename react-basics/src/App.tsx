@@ -55,7 +55,7 @@ export default function App() {
   const [jobList, setJobsList] = useState<Job[]>(jobs);
   const [title, setTitle] = useState("");
   const [company, setCompany] = useState("");
-  let remoteJobCount: number = jobList.filter((job)=> job.remote).reduce((sum, job)=> sum+1,0 );
+  let remoteJobCount: number = jobList.filter((job)=> job.remote).reduce((sum)=> sum+1,0 );
   return (
     <>
       <ul>
@@ -84,7 +84,7 @@ export default function App() {
 
           setJobsList([
             ...jobList,
-            { title: title, company: company, id: Date.now() },
+            { title: title, salary: 0, remote:false, company: company, id: Date.now() },
           ]);
           setTitle("")
           setCompany("")
