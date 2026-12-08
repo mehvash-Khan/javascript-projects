@@ -55,7 +55,7 @@ export function JobCard({ title, company, salary, remote }: Job) {
 
 export default function App() {
   const [jobList, setJobsList] = useState<Job[]>(() => {
-    const savedJobs = JSON.parse(localStorage.getItem("jobList"));
+    const savedJobs = JSON.parse(localStorage.getItem("jobList") ?? "")
 
     if (savedJobs) return savedJobs;
     else return jobs;
@@ -67,7 +67,7 @@ export default function App() {
   const [title, setTitle] = useState("");
   const [company, setCompany] = useState("");
 
-  let remoteJobCount: number = jobList
+  const remoteJobCount: number = jobList
     .filter((job) => job.remote)
     .reduce((sum) => sum + 1, 0);
   return (

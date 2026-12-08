@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 type User = {
   id: number;
@@ -7,29 +7,29 @@ type User = {
 };
 
 export default function UserList() {
-  let [users, setUsers] = useState([]);
-  let [loading, setLoading] = useState<Boolean>(false);
-  let [status, setStatus] = useState("");
-  let [error, setError] = useState("");
+  const [users, setUsers] = useState<User[]>([]);
+  
+  const [status, setStatus] = useState("Loading");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     async function loadUsers() {
       try {
-        let response = await fetch(
+        const response = await fetch(
           "https://jsonplaceholder.typicode.com/users",
         );
         
         if (!response.ok) {
-          let errorMessage = response.status + " " + response.statusText;
+          const errorMessage = response.status + " " + response.statusText;
           setError(errorMessage);
           setStatus("Error");
           throw new Error(errorMessage);
         }
-        setLoading(true);
+        
     
         const userData = await response.json()
          setUsers(userData);
-        console.log(users)
+        
         setStatus("Success");
       } catch {
         console.log("Error- ", error);
@@ -43,11 +43,11 @@ export default function UserList() {
 
   return (
     <>
-      <h1>{loading ? status : "LOADING"}</h1>
+      <h1>{status}</h1>
       <ul>
       {
         users.map((user)=>
-        <li>{user.id} - {user.name}</li>
+        <li key= {user.id}>{user.id} - {user.name}</li>
         )
       }
       </ul>
