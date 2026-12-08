@@ -55,9 +55,8 @@ export function JobCard({ title, company, salary, remote }: Job) {
 
 export default function App() {
   const [jobList, setJobsList] = useState<Job[]>(() => {
-    const savedJobs = JSON.parse(localStorage.getItem("jobList") ?? "")
-
-    if (savedJobs) return savedJobs;
+    const savedJobs = localStorage.getItem("jobList") 
+    if (savedJobs) return JSON.parse(savedJobs);  
     else return jobs;
   });
   useEffect(() => {

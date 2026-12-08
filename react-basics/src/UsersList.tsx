@@ -31,8 +31,10 @@ export default function UserList() {
          setUsers(userData);
         
         setStatus("Success");
-      } catch {
-        console.log("Error- ", error);
+      } catch(error) {
+        setStatus("Error");
+        const errorMessage: string = error.message
+        setError(errorMessage)
       }
     }
     loadUsers();
@@ -43,7 +45,7 @@ export default function UserList() {
 
   return (
     <>
-      <h1>{status}</h1>
+      <h1>{status == "Error" ? `${status}: ${error}`  : status}</h1>
       <ul>
       {
         users.map((user)=>
