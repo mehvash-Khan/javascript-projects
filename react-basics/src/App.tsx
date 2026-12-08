@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import UserList from "./UsersList";
+
 type Job = {
   id: number;
   title: string;
@@ -38,7 +40,7 @@ const jobs: Job[] = [
   },
 ];
 
-export function JobCard({ title, company, salary=0, remote=false }: Job) {
+export function JobCard({ title, company, salary, remote }: Job) {
   return (
     <div className="job">
       <h3>{title}</h3>
@@ -52,15 +54,28 @@ export function JobCard({ title, company, salary=0, remote=false }: Job) {
 }
 
 export default function App() {
-  const [jobList, setJobsList] = useState<Job[]>(jobs);
+  const [jobList, setJobsList] = useState<Job[]>(() => {
+    const savedJobs = JSON.parse(localStorage.getItem("jobList"));
+
+    if (savedJobs) return savedJobs;
+    else return jobs;
+  });
+  useEffect(() => {
+    localStorage.setItem("jobList", JSON.stringify(jobList));
+  }, [jobList]);
+
   const [title, setTitle] = useState("");
   const [company, setCompany] = useState("");
-  let remoteJobCount: number = jobList.filter((job)=> job.remote).reduce((sum)=> sum+1,0 );
+
+  let remoteJobCount: number = jobList
+    .filter((job) => job.remote)
+    .reduce((sum) => sum + 1, 0);
   return (
     <>
+      <UserList />
       <ul>
         {jobList.map((job: Job) => (
-          <li  key={job.id}>
+          <li key={job.id}>
             <JobCard {...job} />
             <button
               onClick={() => {
@@ -72,29 +87,31 @@ export default function App() {
           </li>
         ))}
       </ul>
-       <h4>Total remote Jobs {remoteJobCount}</h4>       
-       <h4>Total  Jobs {jobList.length}</h4>   
-
+      <h4>Total remote Jobs {remoteJobCount}</h4>
+      <h4>Total Jobs {jobList.length}</h4>
       Add new Title:{" "}
       <input value={title} onChange={(e) => setTitle(e.target.value)} />
       Add new company :{" "}
       <input value={company} onChange={(e) => setCompany(e.target.value)} />
       <button
         onClick={() => {
-
           setJobsList([
             ...jobList,
-            { title: title, salary: 0, remote:false, company: company, id: Date.now() },
+            {
+              title: title,
+              salary: 0,
+              remote: false,
+              company: company,
+              id: Date.now(),
+            },
           ]);
-          setTitle("")
-          setCompany("")
+          setTitle("");
+          setCompany("");
           console.log(jobList);
         }}
       >
         Add
       </button>
-
-
     </>
   );
 }
